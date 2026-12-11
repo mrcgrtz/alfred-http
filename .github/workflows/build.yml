@@ -25,3 +25,12 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Build workflow
+        run: npm run build
+
+      - name: Upload workflow
+        uses: actions/upload-artifact@v7
+        with:
+          name: http-status.alfredworkflow
+          path: dist/http-status.alfredworkflow
