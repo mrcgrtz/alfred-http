@@ -1,25 +1,31 @@
+import {cp, rm} from 'node:fs/promises';
 // Gulp and its plugins
 import gulp from 'gulp';
-import clean from 'gulp-clean';
-import copy from 'gulp-copy';
 import replace from 'gulp-string-replace';
 import vinyl from 'gulp-vinyl-zip';
 // Data
 import statusCodes from './src/status-codes.js';
 
-gulp.task('cleanup', () => gulp.src('./build', {read: false, allowEmpty: true})
-	.pipe(clean()));
+const cleanup = () => rm('./build', {recursive: true, force: true});
 
-gulp.task('copy', () => gulp.src('./src/**/*')
-	.pipe(copy('./build', {prefix: 1})));
+// Copy with Node instead of gulp.src: vinyl-fs resolves the relative
+// src/icon.png symlink against the wrong directory. `dereference` copies
+// the linked image as a regular file.
+const copy = () => cp('./src', './build', {
+	recursive: true,
+	dereference: true,
+	filter: source => !source.endsWith('status-codes.js'),
+});
 
-gulp.task('build', gulp.series('cleanup', 'copy', () => gulp.src('./build/info.plist')
+const plist = () => gulp.src('./src/info.plist')
 	.pipe(replace('%status-codes%', () => JSON.stringify(statusCodes)))
-	.pipe(gulp.dest('build'))));
+	.pipe(gulp.dest('./build'));
 
-gulp.task('zip', () =>
-	gulp.src('./build/**/*')
-		.pipe(vinyl.zip('http-status.alfredworkflow'))
-		.pipe(gulp.dest('dist')));
+// Gulp 5 reads files as UTF-8 by default, which corrupts binary files like PNGs.
+const zip = () => gulp.src('./build/**/*', {encoding: false})
+	.pipe(vinyl.zip('http-status.alfredworkflow'))
+	.pipe(gulp.dest('./dist'));
 
-gulp.task('default', gulp.series('build', 'zip', 'cleanup'));
+export const build = gulp.series(cleanup, copy, plist);
+
+export default gulp.series(build, zip, cleanup);
