@@ -1,6 +1,6 @@
 {
   "name": "alfred-http",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "An Alfred workflow to quickly lookup HTTP status codes.",
   "license": "MIT",
