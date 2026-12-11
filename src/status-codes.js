@@ -1,3 +1,4 @@
+// Each entry links to its MDN page unless it sets its own `url`.
 const data = [{
 	arg: '100',
 	title: '100 Continue',
@@ -13,6 +14,7 @@ const data = [{
 	title: '102 Processing',
 	subtitle: 'WebDAV; RFC 2518 (deprecated)',
 	imagefile: 'e693dfeb77bb6d4f02a3766a9795dea7f7095a6c.png',
+	url: 'https://www.rfc-editor.org/rfc/rfc2518#section-10.1',
 }, {
 	arg: '103',
 	title: '103 Early Hints',
@@ -98,11 +100,13 @@ const data = [{
 	title: '305 Use Proxy',
 	subtitle: 'Deprecated; RFC 9110 §15.4.6',
 	imagefile: '912da0eb59cdb42f27a6c39e704a57c991210f11.png',
+	url: 'https://www.rfc-editor.org/rfc/rfc9110#section-15.4.6',
 }, {
 	arg: '306',
 	title: '306 Switch Proxy',
 	subtitle: 'Unused; RFC 9110 §15.4.7',
 	imagefile: '912da0eb59cdb42f27a6c39e704a57c991210f11.png',
+	url: 'https://www.rfc-editor.org/rfc/rfc9110#section-15.4.7',
 }, {
 	arg: '307',
 	title: '307 Temporary Redirect',
@@ -258,6 +262,7 @@ const data = [{
 	title: '444 Connection Closed Without Response',
 	subtitle: 'nginx',
 	imagefile: '40a3d7f369161f74d44be256e00afeda0117a32a.png',
+	url: 'https://nginx.org/en/docs/http/ngx_http_rewrite_module.html#return',
 }, {
 	arg: '451',
 	title: '451 Unavailable For Legal Reasons',
@@ -268,6 +273,7 @@ const data = [{
 	title: '499 Client Closed Request',
 	subtitle: 'nginx',
 	imagefile: '40a3d7f369161f74d44be256e00afeda0117a32a.png',
+	url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status',
 }, {
 	arg: '500',
 	title: '500 Internal Server Error',
@@ -328,6 +334,7 @@ const data = [{
 	title: '599 Network Connect Timeout Error',
 	subtitle: 'Unofficial; used by some proxies',
 	imagefile: '4fd2f6e58877424c90a92e44a61aef61eee99998.png',
+	url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status',
 }];
 
 export default data;

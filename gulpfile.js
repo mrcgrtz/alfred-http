@@ -8,6 +8,9 @@ import statusCodes from './src/status-codes.js';
 
 const {version} = JSON.parse(await readFile('./package.json', 'utf8'));
 
+const mdn = 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status';
+const items = statusCodes.map(({arg, url, ...item}) => ({...item, arg: url ?? `${mdn}/${arg}`}));
+
 const cleanup = () => rm('./build', {recursive: true, force: true});
 
 // Copy with Node instead of gulp.src: vinyl-fs resolves the relative
@@ -21,7 +24,7 @@ const copy = () => cp('./src', './build', {
 
 const plist = () => gulp.src('./src/info.plist')
 	.pipe(replace('%version%', version))
-	.pipe(replace('%status-codes%', () => JSON.stringify(statusCodes)))
+	.pipe(replace('%status-codes%', () => JSON.stringify(items)))
 	.pipe(gulp.dest('./build'));
 
 // Gulp 5 reads files as UTF-8 by default, which corrupts binary files like PNGs.

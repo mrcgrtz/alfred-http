@@ -1,7 +1,7 @@
 # alfred-http
 
 An [Alfred](https://www.alfredapp.com/) workflow to quickly lookup HTTP status codes.
-Opens [httpstatuses.com](https://httpstatuses.com/) for more details.
+Opens the status code's page on [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) for more details.
 
 ## Install
 

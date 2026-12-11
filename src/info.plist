@@ -57,7 +57,7 @@
 					<key>spaces</key>
 					<string></string>
 					<key>url</key>
-					<string>https://httpstatuses.com/{query}</string>
+					<string>{query}</string>
 					<key>utf8</key>
 					<true/>
 				</dict>
