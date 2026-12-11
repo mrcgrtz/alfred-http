@@ -8,11 +8,19 @@ updates:
       interval: "weekly"
     assignees:
       - "mrcgrtz"
+    groups:
+      # Bundle dev dependency updates (currently only xo) into one PR.
+      dev-dependencies:
+        dependency-type: "development"
 
   # Check for updates to GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     assignees:
       - "mrcgrtz"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
