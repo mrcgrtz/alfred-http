@@ -8,15 +8,12 @@
   "author": "Marc Görtz <git@marcgoertz.de> (https://marcgoertz.de/)",
   "type": "module",
   "engines": {
-    "node": ">=16"
+    "node": ">=20"
   },
   "scripts": {
     "build": "gulp",
     "test": "xo"
   },
-  "files": [
-    "index.js"
-  ],
   "keywords": [
     "alfred",
     "alfred-workflow",

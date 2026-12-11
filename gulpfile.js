@@ -1,10 +1,12 @@
-import {cp, rm} from 'node:fs/promises';
+import {cp, readFile, rm} from 'node:fs/promises';
 // Gulp and its plugins
 import gulp from 'gulp';
 import replace from 'gulp-string-replace';
 import vinyl from 'gulp-vinyl-zip';
 // Data
 import statusCodes from './src/status-codes.js';
+
+const {version} = JSON.parse(await readFile('./package.json', 'utf8'));
 
 const cleanup = () => rm('./build', {recursive: true, force: true});
 
@@ -18,6 +20,7 @@ const copy = () => cp('./src', './build', {
 });
 
 const plist = () => gulp.src('./src/info.plist')
+	.pipe(replace('%version%', version))
 	.pipe(replace('%status-codes%', () => JSON.stringify(statusCodes)))
 	.pipe(gulp.dest('./build'));
 

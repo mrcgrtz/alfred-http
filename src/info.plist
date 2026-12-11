@@ -3,7 +3,7 @@
 <plist version="1.0">
 	<dict>
 		<key>version</key>
-		<string>1.4.0</string>
+		<string>%version%</string>
 		<key>name</key>
 		<string>HTTP Status</string>
 		<key>description</key>
