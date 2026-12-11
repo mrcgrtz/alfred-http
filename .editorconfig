@@ -22,3 +22,8 @@ trim_trailing_whitespace = false
 # https://github.com/npm/npm/pull/3180#issuecomment-16336516
 indent_style = space
 indent_size = 2
+
+[*.{yml,yaml}]
+# YAML does not allow tabs for indentation
+indent_style = space
+indent_size = 2
