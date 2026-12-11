@@ -8,11 +8,11 @@
   "author": "Marc Görtz <git@marcgoertz.de> (https://marcgoertz.de/)",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.11"
   },
   "scripts": {
-    "build": "gulp",
-    "test": "xo"
+    "build": "node scripts/build.js",
+    "test": "xo && node --test"
   },
   "keywords": [
     "alfred",
@@ -22,9 +22,6 @@
     "workflow"
   ],
   "devDependencies": {
-    "gulp": "^5.0.1",
-    "gulp-string-replace": "^1.1.2",
-    "gulp-vinyl-zip": "^2.5.0",
     "xo": "^5.0.1"
   }
 }

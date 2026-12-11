@@ -11,6 +11,11 @@ Download [http-status.alfredworkflow](https://github.com/mrcgrtz/alfred-http/rel
 
 Open Alfred and type `http`.
 
+## Development
+
+- `npm test` lints the code and checks the status code data in `src/status-codes.js`.
+- `npm run build` creates `dist/http-status.alfredworkflow`. It needs the `zip` command, which is preinstalled on macOS and on GitHub's Ubuntu runners.
+
 ## Release
 
 1. Run `npm version <patch|minor|major>`. This updates `package.json` and creates a matching `v*` tag.
