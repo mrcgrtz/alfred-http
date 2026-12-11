@@ -9,7 +9,13 @@ Download [http-status.alfredworkflow](https://github.com/mrcgrtz/alfred-http/rel
 
 ## Usage
 
-Open Alfred and type `http`.
+Open Alfred and type `http`, optionally followed by a status code or part of its name.
+
+- <kbd>↩</kbd> opens the status code's documentation, usually on MDN Web Docs.
+- <kbd>⌥</kbd><kbd>↩</kbd> copies the code and name, such as “404 Not Found”.
+- <kbd>⌘</kbd><kbd>C</kbd> copies the code.
+- <kbd>⇧</kbd> or <kbd>⌘</kbd><kbd>Y</kbd> shows the documentation in Quick Look.
+- <kbd>⌘</kbd><kbd>L</kbd> shows the code and name in Large Type.
 
 ## Development
 

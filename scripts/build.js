@@ -19,9 +19,17 @@ const output = path.join(distDir, 'http-status.alfredworkflow');
 
 const mdn = 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status';
 
-// Turn the status code data into Alfred list filter items.
+// Turn the status code data into Alfred Script Filter items.
 export function toItems(data) {
-	return data.map(({arg, url, ...item}) => ({...item, arg: url ?? `${mdn}/${arg}`}));
+	return data.map(({code, title, subtitle, url = `${mdn}/${code}`}) => ({
+		title,
+		subtitle,
+		icon: {path: `icons/${code[0]}xx.png`},
+		text: {copy: code, largetype: title},
+		mods: {alt: {valid: true, arg: title, subtitle: `Copy “${title}”`}},
+		// Codes without a page can still be copied, but not opened.
+		...(url === null ? {valid: false} : {arg: url, quicklookurl: url}),
+	}));
 }
 
 // Escape a string for use inside an XML <string> element.
@@ -43,10 +51,9 @@ async function build() {
 
 		const plistPath = path.join(buildDir, 'info.plist');
 		const template = await readFile(plistPath, 'utf8');
-		const plist = template
-			.replace('%version%', () => escapeXml(version))
-			.replace('%status-codes%', () => escapeXml(JSON.stringify(toItems(statusCodes))));
-		await writeFile(plistPath, plist);
+		await writeFile(plistPath, template.replace('%version%', () => escapeXml(version)));
+		// The Script Filter prints this file and lets Alfred filter the results.
+		await writeFile(path.join(buildDir, 'status-codes.json'), JSON.stringify({items: toItems(statusCodes)}));
 
 		await mkdir(distDir, {recursive: true});
 		await rm(output, {force: true});

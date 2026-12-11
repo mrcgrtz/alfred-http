@@ -9,13 +9,19 @@
 		<key>description</key>
 		<string>HTTP Status Codes</string>
 		<key>readme</key>
-		<string>An Alfred workflow to quickly lookup HTTP status codes.</string>
+		<string>Quickly look up HTTP status codes. Type `http` followed by a code or part of its name.
+
+- ↩ opens the status code's documentation, usually on MDN Web Docs.
+- ⌥↩ copies the code and name, such as “404 Not Found”.
+- ⌘C copies the code.
+- ⇧ or ⌘Y shows the documentation in Quick Look.
+- ⌘L shows the code and name in Large Type.</string>
 		<key>category</key>
 		<string>Internet</string>
 		<key>createdby</key>
 		<string>Marc Görtz</string>
 		<key>webaddress</key>
-		<string>https://marcgoertz.de/</string>
+		<string>https://github.com/mrcgrtz/alfred-http</string>
 		<key>bundleid</key>
 		<string>de.marcgoertz.http</string>
 		<key>disabled</key>
@@ -25,29 +31,51 @@
 			<dict>
 				<key>config</key>
 				<dict>
-					<key>argumenttype</key>
-					<integer>0</integer>
-					<key>fixedorder</key>
+					<key>alfredfiltersresults</key>
 					<true/>
-					<key>items</key>
-					<string>%status-codes%</string>
+					<key>alfredfiltersresultsmatchmode</key>
+					<integer>0</integer>
+					<key>argumenttreatemptyqueryasnil</key>
+					<false/>
+					<key>argumenttrimmode</key>
+					<integer>0</integer>
+					<key>argumenttype</key>
+					<integer>1</integer>
+					<key>escaping</key>
+					<integer>102</integer>
 					<key>keyword</key>
 					<string>http</string>
+					<key>queuedelaycustom</key>
+					<integer>3</integer>
+					<key>queuedelayimmediatelyinitially</key>
+					<true/>
+					<key>queuedelaymode</key>
+					<integer>0</integer>
+					<key>queuemode</key>
+					<integer>1</integer>
 					<key>runningsubtext</key>
 					<string></string>
+					<key>script</key>
+					<string>cat status-codes.json</string>
+					<key>scriptargtype</key>
+					<integer>1</integer>
+					<key>scriptfile</key>
+					<string></string>
 					<key>subtext</key>
-					<string>Enter a status code or value to view details.</string>
+					<string>Enter a status code or name to view details.</string>
 					<key>title</key>
 					<string>HTTP Status</string>
+					<key>type</key>
+					<integer>0</integer>
 					<key>withspace</key>
 					<true/>
 				</dict>
 				<key>type</key>
-				<string>alfred.workflow.input.listfilter</string>
+				<string>alfred.workflow.input.scriptfilter</string>
 				<key>uid</key>
 				<string>57D47D53-06C7-45E4-99ED-BE53CD7C3E70</string>
 				<key>version</key>
-				<integer>1</integer>
+				<integer>3</integer>
 			</dict>
 			<dict>
 				<key>config</key>
@@ -68,24 +96,79 @@
 				<key>version</key>
 				<integer>1</integer>
 			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>autopaste</key>
+					<false/>
+					<key>clipboardtext</key>
+					<string>{query}</string>
+					<key>ignoredynamicplaceholders</key>
+					<false/>
+					<key>transient</key>
+					<false/>
+				</dict>
+				<key>type</key>
+				<string>alfred.workflow.output.clipboard</string>
+				<key>uid</key>
+				<string>23BAF9D6-DD05-4EE1-A0C0-3B665CDBA0EB</string>
+				<key>version</key>
+				<integer>3</integer>
+			</dict>
 		</array>
 		<key>connections</key>
 		<dict>
-			<key>3D0116D7-BB69-4139-B322-2839D0812D7E</key>
-			<array/>
 			<key>57D47D53-06C7-45E4-99ED-BE53CD7C3E70</key>
 			<array>
 				<dict>
-				<key>destinationuid</key>
-				<string>3D0116D7-BB69-4139-B322-2839D0812D7E</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
+					<key>destinationuid</key>
+					<string>3D0116D7-BB69-4139-B322-2839D0812D7E</string>
+					<key>modifiers</key>
+					<integer>0</integer>
+					<key>modifiersubtext</key>
+					<string></string>
+					<key>vitoclose</key>
+					<false/>
+				</dict>
+				<dict>
+					<key>destinationuid</key>
+					<string>23BAF9D6-DD05-4EE1-A0C0-3B665CDBA0EB</string>
+					<key>modifiers</key>
+					<integer>524288</integer>
+					<key>modifiersubtext</key>
+					<string></string>
+					<key>vitoclose</key>
+					<false/>
 				</dict>
 			</array>
+		</dict>
+		<key>uidata</key>
+		<dict>
+			<key>57D47D53-06C7-45E4-99ED-BE53CD7C3E70</key>
+			<dict>
+				<key>xpos</key>
+				<integer>50</integer>
+				<key>ypos</key>
+				<integer>50</integer>
+			</dict>
+			<key>3D0116D7-BB69-4139-B322-2839D0812D7E</key>
+			<dict>
+				<key>note</key>
+				<string>↩ opens the documentation</string>
+				<key>xpos</key>
+				<integer>300</integer>
+				<key>ypos</key>
+				<integer>50</integer>
+			</dict>
+			<key>23BAF9D6-DD05-4EE1-A0C0-3B665CDBA0EB</key>
+			<dict>
+				<key>note</key>
+				<string>⌥↩ copies the code and name</string>
+				<key>xpos</key>
+				<integer>300</integer>
+				<key>ypos</key>
+				<integer>200</integer>
+			</dict>
 		</dict>
 	</dict>
 </plist>
