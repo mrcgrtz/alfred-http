@@ -5,11 +5,18 @@ Opens [httpstatuses.com](https://httpstatuses.com/) for more details.
 
 ## Install
 
-Download the [http-status.alfredworkflow](https://github.com/mrcgrtz/alfred-http/raw/main/dist/http-status.alfredworkflow) file and double-click to install.
+Download [http-status.alfredworkflow](https://github.com/mrcgrtz/alfred-http/releases/latest/download/http-status.alfredworkflow) from the [latest release](https://github.com/mrcgrtz/alfred-http/releases/latest) and double-click to install.
 
 ## Usage
 
 Open Alfred and type `http`.
+
+## Release
+
+1. Run `npm version <patch|minor|major>`. This updates `package.json` and creates a matching `v*` tag.
+2. Run `git push --follow-tags`.
+
+GitHub Actions builds `http-status.alfredworkflow` and attaches it to a new release. The workflow version in `info.plist` is taken from `package.json` during the build.
 
 ## Screenshot
 
